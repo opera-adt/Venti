@@ -50,17 +50,15 @@ from venti.spatial.interpolation import (
 # Helpers shared across tests
 def _write_tenv8(path: Path, years: np.ndarray, east, north, up, sigma=1e-3) -> None:
     """Write a minimal UNR .tenv8-style whitespace-delimited station file."""
-    rows = np.column_stack(
-        [
-            years,
-            east,
-            north,
-            up,
-            np.full_like(years, sigma),
-            np.full_like(years, sigma),
-            np.full_like(years, sigma),
-        ]
-    )
+    rows = np.column_stack([
+        years,
+        east,
+        north,
+        up,
+        np.full_like(years, sigma),
+        np.full_like(years, sigma),
+        np.full_like(years, sigma),
+    ])
     np.savetxt(path, rows, fmt="%.6f")
 
 

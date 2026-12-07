@@ -112,12 +112,9 @@ class Decisions:
             w = csv.DictWriter(fh, fieldnames=fields)
             w.writeheader()
             for rec in self.to_records():
-                w.writerow(
-                    {
-                        k: f"{v:.4f}" if isinstance(v, float) else v
-                        for k, v in rec.items()
-                    }
-                )
+                w.writerow({
+                    k: f"{v:.4f}" if isinstance(v, float) else v for k, v in rec.items()
+                })
 
     def summary(self) -> dict[str, Any]:
         return {

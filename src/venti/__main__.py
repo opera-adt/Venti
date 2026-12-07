@@ -227,13 +227,11 @@ def run_single_command(
 def main() -> None:
     """Run the main CLI with subcommands."""
     # Use tyro for CLI parsing with subcommands
-    tyro.extras.subcommand_cli_from_dict(
-        {
-            Command.config: config_command,
-            Command.run: run_command,
-            Command.run_single: run_single_command,
-        }
-    )
+    tyro.extras.subcommand_cli_from_dict({
+        Command.config: config_command,
+        Command.run: run_command,
+        Command.run_single: run_single_command,
+    })
 
 
 if __name__ == "__main__":

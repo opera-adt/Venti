@@ -392,12 +392,10 @@ class Download:
 
 def main() -> None:
     """Run CLI with preview and download subcommands."""
-    tyro.extras.subcommand_cli_from_dict(
-        {
-            "preview": Preview,
-            "download": Download,
-        }
-    )()
+    tyro.extras.subcommand_cli_from_dict({
+        "preview": Preview,
+        "download": Download,
+    })()
 
 
 if __name__ == "__main__":

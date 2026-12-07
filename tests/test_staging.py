@@ -55,17 +55,15 @@ def _make_station_gdf(station_ids: list[int], epsg: int = 32611) -> gpd.GeoDataF
 def _write_tenv8(path: Path, n: int = 30) -> None:
     """Write a minimal .tenv8 file with a linear trend."""
     years = np.linspace(2014.0, 2024.0, n)
-    rows = np.column_stack(
-        [
-            years,
-            years * 0.010,
-            years * -0.005,
-            years * 0.002,
-            np.full(n, 1e-3),
-            np.full(n, 1e-3),
-            np.full(n, 1e-3),
-        ]
-    )
+    rows = np.column_stack([
+        years,
+        years * 0.010,
+        years * -0.005,
+        years * 0.002,
+        np.full(n, 1e-3),
+        np.full(n, 1e-3),
+        np.full(n, 1e-3),
+    ])
     np.savetxt(path, rows, fmt="%.6f")
 
 

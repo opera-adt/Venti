@@ -178,17 +178,15 @@ class GNSSReference:
                 ve, vn, vu, se, sn, su = read_station_rate(path)
             else:
                 ve, vn, vu, se, sn, su = calculate_station_velocity(path, start_year)
-            rows.append(
-                {
-                    "id": station_id,
-                    "deast": ve,
-                    "dnorth": vn,
-                    "dup": vu,
-                    "dsigma_e": se,
-                    "dsigma_n": sn,
-                    "dsigma_u": su,
-                }
-            )
+            rows.append({
+                "id": station_id,
+                "deast": ve,
+                "dnorth": vn,
+                "dup": vu,
+                "dsigma_e": se,
+                "dsigma_n": sn,
+                "dsigma_u": su,
+            })
 
         assert self.station_gdf is not None, "Call download_stations() first"
         df = pd.DataFrame(rows).set_index("id")

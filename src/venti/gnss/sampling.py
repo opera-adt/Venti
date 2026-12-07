@@ -215,17 +215,15 @@ def _read_rates(cfg: GnssGridConfig, node_ids: np.ndarray) -> tuple[pd.DataFrame
             ve, vn, vu, se, sn, su = read_station_rate(path)
         else:
             ve, vn, vu, se, sn, su = calculate_station_velocity(path, cfg.start_year)
-        rows.append(
-            {
-                "id": int(node_id),
-                "ve": ve,
-                "vn": vn,
-                "vu": vu,
-                "sigma_ve": se,
-                "sigma_vn": sn,
-                "sigma_vu": su,
-            }
-        )
+        rows.append({
+            "id": int(node_id),
+            "ve": ve,
+            "vn": vn,
+            "vu": vu,
+            "sigma_ve": se,
+            "sigma_vn": sn,
+            "sigma_vu": su,
+        })
     if missing:
         logger.warning(
             "%d of %d grid nodes have no %s file in %s and are skipped",
