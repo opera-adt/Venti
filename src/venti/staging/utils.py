@@ -150,13 +150,11 @@ def load_burst_database(url: str = BURST_DB_URL) -> gpd.GeoDataFrame:
 
     features = []
     for burst_id, info in data["data"].items():
-        features.append(
-            {
-                "frame_id": burst_id,
-                "geometry": shape(info["geometry"]) if "geometry" in info else None,
-                **{k: v for k, v in info.items() if k != "geometry"},
-            }
-        )
+        features.append({
+            "frame_id": burst_id,
+            "geometry": shape(info["geometry"]) if "geometry" in info else None,
+            **{k: v for k, v in info.items() if k != "geometry"},
+        })
 
     return gpd.GeoDataFrame(features, crs="EPSG:4326")
 

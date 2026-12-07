@@ -145,29 +145,23 @@ def draft_areas(
         ring_mask = _rasterize(ring, v.shape, tr) & finite
         frac = float(stable[ring_mask].mean()) if ring_mask.any() else 0.0
         inside = _rasterize(poly, v.shape, tr) & finite
-        features.append(
-            {
-                "type": "Feature",
-                "properties": {
-                    "id": f"{o.name_prefix}_{i:02d}",
-                    "name": f"{o.name_prefix} {i}",
-                    "source": o.source,
-                    "area_km2": round(poly.area / 1e6, 1),
-                    "max_abs_residual_mm_yr": round(
-                        (
-                            float(np.nanmax(np.abs(resid[inside])))
-                            if inside.any()
-                            else 0.0
-                        ),
-                        1,
-                    ),
-                    "stable_ring_fraction": round(frac, 2),
-                    "reaches_stable_ground": frac >= o.min_stable_fraction,
-                    "review": "draft: check extent, GNSS stations, buffer",
-                },
-                "geometry": mapping(_reproject(to_ll, poly)),
-            }
-        )
+        features.append({
+            "type": "Feature",
+            "properties": {
+                "id": f"{o.name_prefix}_{i:02d}",
+                "name": f"{o.name_prefix} {i}",
+                "source": o.source,
+                "area_km2": round(poly.area / 1e6, 1),
+                "max_abs_residual_mm_yr": round(
+                    (float(np.nanmax(np.abs(resid[inside]))) if inside.any() else 0.0),
+                    1,
+                ),
+                "stable_ring_fraction": round(frac, 2),
+                "reaches_stable_ground": frac >= o.min_stable_fraction,
+                "review": "draft: check extent, GNSS stations, buffer",
+            },
+            "geometry": mapping(_reproject(to_ll, poly)),
+        })
     return {
         "type": "FeatureCollection",
         "version": o.version,

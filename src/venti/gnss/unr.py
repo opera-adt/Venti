@@ -418,17 +418,15 @@ def read_epoch_displacements(
         ref_row = df.iloc[ref_offset.argmin()]
         sec_row = df.iloc[sec_offset.argmin()]
 
-        rows.append(
-            {
-                "id": station_id,
-                "deast": sec_row["east"] - ref_row["east"],
-                "dnorth": sec_row["north"] - ref_row["north"],
-                "dup": sec_row["up"] - ref_row["up"],
-                "dsigma_e": np.hypot(ref_row["sigma_e"], sec_row["sigma_e"]),
-                "dsigma_n": np.hypot(ref_row["sigma_n"], sec_row["sigma_n"]),
-                "dsigma_u": np.hypot(ref_row["sigma_u"], sec_row["sigma_u"]),
-            }
-        )
+        rows.append({
+            "id": station_id,
+            "deast": sec_row["east"] - ref_row["east"],
+            "dnorth": sec_row["north"] - ref_row["north"],
+            "dup": sec_row["up"] - ref_row["up"],
+            "dsigma_e": np.hypot(ref_row["sigma_e"], sec_row["sigma_e"]),
+            "dsigma_n": np.hypot(ref_row["sigma_n"], sec_row["sigma_n"]),
+            "dsigma_u": np.hypot(ref_row["sigma_u"], sec_row["sigma_u"]),
+        })
 
     if not rows:
         msg = f"No GNSS station covers both {ref_date:.4f} and {sec_date:.4f}"

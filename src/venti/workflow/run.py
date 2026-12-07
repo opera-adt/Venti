@@ -568,9 +568,7 @@ if __name__ == "__main__":
     import tyro
 
     # Support subcommands: calibrate or decompose
-    tyro.extras.subcommand_cli_from_dict(
-        {
-            WorkflowType.calibrate: calibrate_timeseries,
-            WorkflowType.decompose: decompose_timeseries,
-        }
-    )
+    tyro.extras.subcommand_cli_from_dict({
+        WorkflowType.calibrate: calibrate_timeseries,
+        WorkflowType.decompose: decompose_timeseries,
+    })

@@ -131,19 +131,17 @@ def interpolate_in_time(
 
     da_interp = (1 - weight) * da_early + weight * da_late
     da_interp.name = "zenith_total_delay"
-    da_interp.attrs.update(
-        {
-            "interpolation_method": "linear",
-            "early_product": early_name,
-            "late_product": late_name,
-            "early_date": early_date.isoformat(),
-            "late_date": late_date.isoformat(),
-            "target_date": target_datetime.isoformat(),
-            "interpolation_weight": float(weight),
-            "long_name": "Total zenith tropospheric delay",
-            "units": "meters",
-        }
-    )
+    da_interp.attrs.update({
+        "interpolation_method": "linear",
+        "early_product": early_name,
+        "late_product": late_name,
+        "early_date": early_date.isoformat(),
+        "late_date": late_date.isoformat(),
+        "target_date": target_datetime.isoformat(),
+        "interpolation_weight": float(weight),
+        "long_name": "Total zenith tropospheric delay",
+        "units": "meters",
+    })
     return da_interp
 
 
@@ -229,14 +227,12 @@ def interpolate_to_dem_surface(
         pts = np.column_stack([dem_values[start:stop].ravel(), yy.ravel(), xx.ravel()])
         out_values[start:stop] = rgi(pts).reshape(stop - start, -1).astype(np.float32)
     out.name = da_tropo_cube.name or "tropospheric_delay"
-    out.attrs.update(
-        {
-            "interpolation_method": method,
-            "interpolated_from": "3D tropospheric model",
-            "units": "meters",
-            "long_name": "Tropospheric delay at DEM surface",
-        }
-    )
+    out.attrs.update({
+        "interpolation_method": method,
+        "interpolated_from": "3D tropospheric model",
+        "units": "meters",
+        "long_name": "Tropospheric delay at DEM surface",
+    })
     if "time" in td_utm.coords:
         out.attrs["time"] = str(td_utm.time.values)
     if "target_date" in da_tropo_cube.attrs:
@@ -279,15 +275,13 @@ def compute_los_correction(
         los_correction = (los_correction - reference_correction).astype(np.float32)
 
     los_correction.name = "los_correction"
-    los_correction.attrs.update(
-        {
-            "units": "meters",
-            "long_name": "Line-of-sight atmospheric correction",
-            "line_of_sight_convention": (
-                "Positive means decrease in delay (apparent uplift towards satellite)"
-            ),
-        }
-    )
+    los_correction.attrs.update({
+        "units": "meters",
+        "long_name": "Line-of-sight atmospheric correction",
+        "line_of_sight_convention": (
+            "Positive means decrease in delay (apparent uplift towards satellite)"
+        ),
+    })
     if reference_correction is not None:
         los_correction.attrs["reference_subtracted"] = "yes"
     return los_correction

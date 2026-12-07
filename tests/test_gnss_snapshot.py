@@ -213,19 +213,17 @@ def test_script_verify_and_argument_errors(snapshot, capsys):
     assert "changed nodes/000001" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         mod.main([])  # output_root required
-    args = mod.build_parser().parse_args(
-        [
-            "/x",
-            "--bounds",
-            "24",
-            "50",
-            "-125",
-            "-66",
-            "--grid-types",
-            "constant",
-            "variable",
-        ]
-    )
+    args = mod.build_parser().parse_args([
+        "/x",
+        "--bounds",
+        "24",
+        "50",
+        "-125",
+        "-66",
+        "--grid-types",
+        "constant",
+        "variable",
+    ])
     assert args.bounds == [24.0, 50.0, -125.0, -66.0]
     assert args.grid_types == [
         "constant",

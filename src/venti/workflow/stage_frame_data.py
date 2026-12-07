@@ -209,20 +209,18 @@ def download_gnss_data(
                 ve, vn, vu, ve_std, vn_std, vu_std = calculate_station_velocity(
                     path, start_year=start_year
                 )
-            rows.append(
-                {
-                    "station_id": sid,
-                    "lon": station_gdf.loc[sid, "lon"],
-                    "lat": station_gdf.loc[sid, "lat"],
-                    "geometry": station_gdf.loc[sid, "geometry"],
-                    "ve_mmyr": ve,
-                    "vn_mmyr": vn,
-                    "vu_mmyr": vu,
-                    "sigma_ve": ve_std,
-                    "sigma_vn": vn_std,
-                    "sigma_vu": vu_std,
-                }
-            )
+            rows.append({
+                "station_id": sid,
+                "lon": station_gdf.loc[sid, "lon"],
+                "lat": station_gdf.loc[sid, "lat"],
+                "geometry": station_gdf.loc[sid, "geometry"],
+                "ve_mmyr": ve,
+                "vn_mmyr": vn,
+                "vu_mmyr": vu,
+                "sigma_ve": ve_std,
+                "sigma_vn": vn_std,
+                "sigma_vu": vu_std,
+            })
         except Exception:
             logger.warning("Velocity estimation failed for station %s — skipping", sid)
 

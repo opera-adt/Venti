@@ -52,19 +52,15 @@ def basin_geojson():
     return {
         "type": "FeatureCollection",
         "version": "defo-v1",
-        "features": [
-            {
-                "type": "Feature",
-                "properties": {
-                    "id": "central_valley_test",
-                    "name": "bowl",
-                    "source": "test",
-                },
-                "geometry": box_lonlat(
-                    X0 + 20_000, Y0 + 20_000, X0 + 40_000, Y0 + 40_000
-                ),
-            }
-        ],
+        "features": [{
+            "type": "Feature",
+            "properties": {
+                "id": "central_valley_test",
+                "name": "bowl",
+                "source": "test",
+            },
+            "geometry": box_lonlat(X0 + 20_000, Y0 + 20_000, X0 + 40_000, Y0 + 40_000),
+        }],
     }
 
 
@@ -133,9 +129,10 @@ def test_event_spanning_rules(events_geojson):
     # a pair inside the postseismic window is affected even without spanning t0
     assert postseismic.affects(datetime(2020, 5, 1), datetime(2020, 6, 1))
     assert not postseismic.affects(datetime(2021, 2, 1), datetime(2021, 3, 1))
-    assert [
-        e.id for e in events.active(datetime(2019, 6, 1), datetime(2019, 8, 1))
-    ] == ["ridgecrest_test"]
+    assert (
+        [e.id for e in events.active(datetime(2019, 6, 1), datetime(2019, 8, 1))]
+        == ["ridgecrest_test"]
+    )
 
 
 def test_mask_matches_the_polygons(grid, basin_geojson, events_geojson):
